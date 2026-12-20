@@ -51,7 +51,7 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app expects `cleaned.csv` and the required saved model files in `model/` to be present in the project folder. Enter values in the form and select **Predict** to see the predicted class and estimated default probability.
+The app expects `cleaned.csv` next to `app.py` and the saved model files in `model/`. These files must also be included in the repository used for a Streamlit Community Cloud deployment. The app resolves these paths relative to `app.py`, so it works even when Streamlit is launched from another working directory. Enter values in the form and select **Predict** to see the predicted class and estimated default probability.
 
 ## Working with the notebooks
 

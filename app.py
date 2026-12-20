@@ -5,7 +5,9 @@ import pandas as pd
 import streamlit as st
 
 
-MODEL_DIR = Path("model")
+APP_DIR = Path(__file__).resolve().parent
+MODEL_DIR = APP_DIR / "model"
+CLEANED_DATA_PATH = APP_DIR / "cleaned.csv"
 
 st.set_page_config(page_title="Loan Default Predictor", page_icon="🏦")
 st.markdown(
@@ -81,8 +83,8 @@ required_files = [
     MODEL_DIR / "logistic_regression.pkl",
 ]
 
-if not Path("cleaned.csv").exists():
-    st.error("cleaned.csv was not found. Put it in the project folder.")
+if not CLEANED_DATA_PATH.is_file():
+    st.error(f"cleaned.csv was not found next to app.py: {CLEANED_DATA_PATH}")
     st.stop()
 
 if not all(path.exists() for path in required_files):
@@ -104,7 +106,7 @@ numeric_columns = columns["numeric_columns"]
 categorical_columns = columns["categorical_columns"]
 
 # Use the training data to show reasonable example values and dropdown choices.
-data = pd.read_csv("cleaned.csv")
+data = pd.read_csv(CLEANED_DATA_PATH)
 input_values = {}
 
 with st.form("loan_details"):
