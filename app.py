@@ -44,14 +44,45 @@ st.markdown(
         font-weight: 800 !important;
         opacity: 1 !important;
     }
-    .stButton > button {
-        background-color: #2563eb;
-        color: white;
-        border: none;
+    .stApp [data-testid="stFormSubmitButton"] button {
+        background: #dbeafe !important;
+        color: #000 !important;
+        -webkit-text-fill-color: #000 !important;
+        border: 1px solid #93c5fd !important;
+        font-weight: 800 !important;
     }
-    .stButton > button:hover {
-        background-color: #1d4ed8;
-        color: white;
+    .stApp [data-testid="stFormSubmitButton"] button:hover {
+        background: #bfdbfe !important;
+    }
+    .stApp [data-testid="stAlert"] {
+        background: #f8fafc !important;
+        background-color: #f8fafc !important;
+        border: 1px solid #94a3b8 !important;
+    }
+    .stApp [data-testid="stAlert"] > div {
+        background: transparent !important;
+        background-color: transparent !important;
+    }
+    .stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+    .stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] * {
+        color: #000 !important;
+        -webkit-text-fill-color: #000 !important;
+        font-weight: 800 !important;
+    }
+    .stApp [data-testid="stCaptionContainer"] {
+        color: #000 !important;
+        font-weight: 700 !important;
+    }
+    .stApp [data-testid="stMetric"] {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 0.75rem !important;
+        border-radius: 0.5rem !important;
+    }
+    .stApp [data-testid="stMetric"] * {
+        color: #000 !important;
+        -webkit-text-fill-color: #000 !important;
+        font-weight: 800 !important;
     }
     </style>
     """,
