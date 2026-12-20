@@ -2,6 +2,10 @@
 
 This student project explores whether information about a loan and its borrower can help predict loan repayment status. It includes exploratory data analysis, an Artificial Neural Network (ANN) training notebook, and a small Streamlit app for trying predictions.
 
+## Live app
+
+Try the deployed Streamlit app: [Loan Default Predictor](https://bankdefaulter.streamlit.app/).
+
 ## Project overview
 
 The prediction target is `Status` in the prepared dataset. The training notebook separates this target from the input features, uses a stratified 80/20 train-test split, scales numeric features, and one-hot encodes categorical features.
