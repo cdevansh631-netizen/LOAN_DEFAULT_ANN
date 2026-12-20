@@ -44,15 +44,43 @@ st.markdown(
         font-weight: 800 !important;
         opacity: 1 !important;
     }
-    .stApp [data-testid="stFormSubmitButton"] button {
+    .stApp [data-testid="stFormSubmitButton"] button,
+    .stApp form button[type="submit"] {
         background: #dbeafe !important;
+        background-color: #dbeafe !important;
+        border: 1px solid #93c5fd !important;
+    }
+    .stApp [data-testid="stFormSubmitButton"] button *,
+    .stApp form button[type="submit"] * {
+        background: transparent !important;
+        background-color: transparent !important;
+        border: 0 !important;
+    }
+    .stApp [data-testid="stFormSubmitButton"] button,
+    .stApp [data-testid="stFormSubmitButton"] button *,
+    .stApp form button[type="submit"],
+    .stApp form button[type="submit"] * {
         color: #000 !important;
         -webkit-text-fill-color: #000 !important;
-        border: 1px solid #93c5fd !important;
         font-weight: 800 !important;
     }
-    .stApp [data-testid="stFormSubmitButton"] button:hover {
+    .stApp [data-testid="stFormSubmitButton"] button:hover,
+    .stApp form button[type="submit"]:hover {
         background: #bfdbfe !important;
+        background-color: #bfdbfe !important;
+    }
+    .stApp .prediction-result,
+    .stApp .prediction-result * {
+        background: #f8fafc !important;
+        background-color: #f8fafc !important;
+        color: #000 !important;
+        -webkit-text-fill-color: #000 !important;
+        font-weight: 800 !important;
+    }
+    .stApp .prediction-result {
+        border: 1px solid #94a3b8 !important;
+        border-radius: 0.5rem !important;
+        padding: 0.9rem 1rem !important;
     }
     .stApp [data-testid="stAlert"] {
         background: #f8fafc !important;
@@ -173,9 +201,13 @@ if submitted:
 
     st.subheader("Prediction")
     if prediction == 1:
-        st.warning("The model predicts that this loan may default.")
+        result_message = "The model predicts that this loan may default."
     else:
-        st.success("The model predicts that this loan may not default.")
+        result_message = "The model predicts that this loan may not default."
+    st.markdown(
+        f'<div class="prediction-result">{result_message}</div>',
+        unsafe_allow_html=True,
+    )
 
     st.metric("Estimated default probability", f"{default_probability:.1%}")
     st.caption("This is a machine-learning estimate, not financial advice.")
